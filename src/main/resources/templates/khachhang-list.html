@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách khách hàng</title>
+</head>
+<body>
+    <h1>Danh sách khách hàng</h1>
+
+    <a th:href="@{/khachhang-ui/add}"> Thêm mới khách hàng </a>
+
+    <form method="get" th:action="@{/khachhang-ui/list}">
+        <input type="text" name="keyword" th:value="${keyword}" placeholder="tìm kiếm theo tên email số điện thoại">
+        <button type="submit"> Tìm kiếm</button>
+
+    </form>
+
+<table class="table" border="1">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Họ Tên</th>
+            <th>Email</th>
+            <th>Số điện thoại</th>
+            <th>Địa chỉ</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+    <tr th:each="kh: ${khachhangs}">
+        <td th:text="${kh.id}"></td>
+        <td th:text="${kh.hoTen}"></td>
+        <td th:text="${kh.email}"></td>
+        <td th:text="${kh.soDienThoai}"></td>
+        <td th:text="${kh.diaChi}"></td>
+        <
+        <td >
+            <a th:href="@{/khachhang-ui/edit/{id} (id=${kh.id})}">sửa</a>
+            <a th:href="@{/khachhang-ui/delete/{id} (id=${kh.id})}"
+               onclick="return confirm('bạn có chắc chắn muốn xóa không')"
+            >xóa</a>
+        </td>
+
+    </tr>
+    </tbody>
+
+</table>
+
+<div>
+    <span th:each="i : ${#numbers.sequence(0, totalPages - 1)}">
+        <a th:href="@{/khachhang-ui/list(page=${i}, keyword=${keyword})}"
+           th:text="${i+1}"
+        >
+
+        </a>
+
+    </span>
+</div>
+
+    <div th:if="${session.user != null}">
+        <p>Xin chào <b th:text="${session.user}"></b>!</p>
+        <a th:href="@{/logout}">Đăng xuất</a>
+    </div>
+
+    <div th:if="${session.user == null}">
+        <script th:inline="javascript">
+            /*<![CDATA[*/
+            window.location.href = /*[[@{/login}]]*/ '';
+            /*]]>*/
+        </script>
+    </div>
+</body>
+</html>

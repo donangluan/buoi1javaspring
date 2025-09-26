@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"   xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h1>Thêm một sản phẩm mới </h1>
+
+<form th:action="@{/sanpham-ui/add}" th:object="${sanpham}"   method="post" >
+    <label>Mã sản phẩm: </label>
+    <input type="text" th:field="*{ma}"><br/>
+
+    <label>Tên sản phẩm: </label>
+    <input type="text" th:field="*{tenSP}"><br/>
+
+    <label>Mô Tả: </label>
+    <input type="text" th:field="*{moTa}"><br/>
+
+    <label>Gía: </label>
+    <input type="number" th:field="*{gia}"><br/>
+
+    <label>Số lượng : </label>
+    <input type="number" th:field="*{soLuong}"><br/>
+
+    <label>Loại: </label>
+    <input type="text" th:field="*{loai}"><br/>
+
+
+    <button type="submit">Thêm mới</button>
+
+</form>
+
+</body>
+</html>

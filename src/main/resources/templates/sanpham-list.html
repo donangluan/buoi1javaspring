@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"  xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h1> Danh sách sản phẩm</h1>
+
+<a th:href="@{/sanpham-ui/add}"> thêm một sản phẩm mới </a>
+
+<table class="table" border="1">
+    <thead>
+    <tr>
+        <th>Id</th>
+        <th>Mã</th>
+        <th>Tên Sản Phẩm</th>
+        <th>Mô Tả</th>
+        <th>Gía</th>
+        <th>Số Lượng</th>
+        <th>Loại</th>
+        <th>Thao Tác</th>
+    </tr>
+    </thead>
+
+    <tbody>
+        <tr th:each="sp :${sanpham}" >
+            <td th:text="${sp.id}"></td>
+            <td th:text="${sp.ma}"></td>
+            <td th:text="${sp.tenSP}"></td>
+            <td th:text="${sp.moTa}"></td>
+            <td th:text="${sp.gia}"></td>
+            <td th:text="${sp.soLuong}"></td>
+            <td th:text="${sp.loai}"></td>
+            <td >
+                <a th:href="@{/sanpham-ui/edit/{id}(id=${sp.id})}" >sửa</a>
+                <a th:href="@{/sanpham-ui/delete/{id}(id=${sp.id})}"
+                   onclick="return confirm('bạn có chắc chắn muốn xóa không?');"
+                >xóa</a>
+
+            </td>
+        </tr>
+    </tbody>
+
+</table>
+
+</body>
+</html>

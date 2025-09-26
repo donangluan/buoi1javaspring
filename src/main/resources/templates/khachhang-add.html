@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+    <form th:action="@{/khachhang-ui/add}"  th:object="${khachhang}" method="post">
+        <label>Họ và Tên:  </label>
+        <input type="text" th:field="*{hoTen}">
+
+        <label>Email:  </label>
+        <input type="text" th:field="*{email}">
+
+        <label>Số điện thoại:  </label>
+        <input type="text" th:field="*{soDienThoai}">
+
+        <label>Địa chỉ:  </label>
+        <input type="text" th:field="*{diaChi}">
+
+       <button type="submit">Add</button>
+
+
+
+    </form>
+
+</body>
+</html>
